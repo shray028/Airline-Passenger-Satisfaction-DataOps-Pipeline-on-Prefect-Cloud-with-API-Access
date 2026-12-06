@@ -24,13 +24,22 @@ jobs:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      HAS_PREFECT_KEY: ${{ secrets.PREFECT_API_KEY != '' }}
     steps:
+      - name: Skip when Prefect Cloud secrets are not configured
+        if: env.HAS_PREFECT_KEY != 'true'
+        run: echo "PREFECT_API_KEY / PREFECT_API_URL repository secrets not set - skipping the Prefect Cloud trigger."
       - uses: actions/checkout@v4
+        if: env.HAS_PREFECT_KEY == 'true'
       - uses: actions/setup-python@v5
+        if: env.HAS_PREFECT_KEY == 'true'
         with:
           python-version: "3.12"
       - run: pip install "prefect>=3.4,<4"
+        if: env.HAS_PREFECT_KEY == 'true'
       - name: Trigger the deployment on Prefect Cloud
+        if: env.HAS_PREFECT_KEY == 'true'
         env:
           PREFECT_API_KEY: ${{ secrets.PREFECT_API_KEY }}
           PREFECT_API_URL: ${{ secrets.PREFECT_API_URL }}
