@@ -1,0 +1,10 @@
+prefect>=3.4,<4
+pandas>=2.1
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+requests>=2.31
+pytest>=8.0
+# optional: only needed if data/raw/*.csv is missing and you want auto-download from Kaggle
+# kagglehub>=0.3

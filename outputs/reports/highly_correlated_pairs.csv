@@ -1,0 +1,9 @@
+feature_1,feature_2,pearson_r
+departure_delay_in_minutes,arrival_delay_in_minutes,0.9593823533648731
+inflight_wifi_service,ease_of_online_booking,0.7148068486610194
+inflight_entertainment,cleanliness,0.692510537847851
+seat_comfort,cleanliness,0.6796130028766091
+food_and_drink,cleanliness,0.6580539298388816
+baggage_handling,inflight_service,0.6292371966888985
+food_and_drink,inflight_entertainment,0.6234609372449155
+seat_comfort,inflight_entertainment,0.611836657001235

@@ -1,0 +1,5 @@
+feature,chi2,dof,p_value,cramers_v,satisfaction_rate_by_level
+travel_class,32906.17185866312,2,0.0,0.5033470652376267,Business: 69.4%; Eco: 18.8%; Eco Plus: 24.6%
+type_of_travel,26282.520993423812,1,0.0,0.449844453435751,Business travel: 58.4%; Personal Travel: 10.1%
+customer_type,4493.188803283598,1,0.0,0.18599710903940497,Loyal Customer: 47.8%; disloyal Customer: 24.0%
+gender,16.35208067667909,1,5.259838493340005e-05,0.01122058165604724,Female: 42.9%; Male: 44.0%

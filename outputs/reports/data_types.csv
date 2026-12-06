@@ -1,0 +1,26 @@
+,dtype,n_unique,role
+id,int64,129880,id
+gender,str,2,categorical
+customer_type,str,2,categorical
+age,int64,75,continuous
+type_of_travel,str,2,categorical
+travel_class,str,3,categorical
+flight_distance,int64,3821,continuous
+inflight_wifi_service,int64,6,ordinal rating (0-5)
+departure_arrival_time_convenient,int64,6,ordinal rating (0-5)
+ease_of_online_booking,int64,6,ordinal rating (0-5)
+gate_location,int64,6,ordinal rating (0-5)
+food_and_drink,int64,6,ordinal rating (0-5)
+online_boarding,int64,6,ordinal rating (0-5)
+seat_comfort,int64,6,ordinal rating (0-5)
+inflight_entertainment,int64,6,ordinal rating (0-5)
+on_board_service,int64,6,ordinal rating (0-5)
+leg_room_service,int64,6,ordinal rating (0-5)
+baggage_handling,int64,5,ordinal rating (0-5)
+checkin_service,int64,6,ordinal rating (0-5)
+inflight_service,int64,6,ordinal rating (0-5)
+cleanliness,int64,6,ordinal rating (0-5)
+departure_delay_in_minutes,int64,466,continuous
+arrival_delay_in_minutes,float64,472,continuous
+satisfaction,str,2,target
+source_split,str,2,metadata

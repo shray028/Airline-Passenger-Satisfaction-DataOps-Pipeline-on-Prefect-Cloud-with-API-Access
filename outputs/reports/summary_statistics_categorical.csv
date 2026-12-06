@@ -1,0 +1,6 @@
+,count,unique,top,freq
+gender,129880,2,Female,65899
+customer_type,129880,2,Loyal Customer,106100
+type_of_travel,129880,2,Business travel,89693
+travel_class,129880,3,Business,62160
+satisfaction,129880,2,neutral or dissatisfied,73452

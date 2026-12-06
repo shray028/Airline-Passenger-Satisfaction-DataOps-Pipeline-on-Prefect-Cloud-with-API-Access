@@ -1,0 +1,5 @@
+feature,grouped_by,F_stat,p_value
+age,travel_class,1317.0746108870806,0.0
+flight_distance,travel_class,18072.30289542904,0.0
+departure_delay_in_minutes,travel_class,6.888748105430763,0.0010195613958334452
+arrival_delay_in_minutes,travel_class,14.316194550998809,6.07073039180638e-07

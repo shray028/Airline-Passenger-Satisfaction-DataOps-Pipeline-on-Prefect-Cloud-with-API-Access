@@ -1,0 +1,7 @@
+column,method,mapping
+satisfaction,label,"satisfied=1, neutral or dissatisfied=0"
+gender,binary,"Male=1, Female=0"
+customer_type,binary,"Loyal Customer=1, disloyal=0"
+type_of_travel,binary,"Business travel=1, Personal=0"
+travel_class,ordinal + one-hot,"Eco=0, Eco Plus=1, Business=2; class_* dummies"
+age_group / flight_haul / departure_delay_band,one-hot,one dummy per bin
