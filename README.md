@@ -10,6 +10,43 @@ deployment, runs, task runs, logs, artifacts) are read back through the
 **Prefect Cloud REST API** (Sub-objective 2) using a Python client and a
 Postman collection.
 
+## Business understanding (1.1)
+
+**Problem.** Close to half of an airline's passengers (56.6% in this dataset)
+leave neutral or dissatisfied. Dissatisfied passengers are less likely to fly
+with the airline again and more likely to switch to a competitor, so lost
+satisfaction becomes lost revenue. The airline has limited budget for service
+improvements and needs to know **which parts of the journey matter most to
+passenger satisfaction** and where to invest first.
+
+**Data science question.** Given a passenger's profile (customer type, age,
+type of travel, class, flight distance), their ratings of 14 service areas
+(Wi-Fi, online boarding, seat comfort, cleanliness, …) and the departure and
+arrival delays, which factors best separate *satisfied* from
+*neutral/dissatisfied* passengers, and can satisfaction be predicted from them?
+
+**Who uses the answer.**
+- *Customer-experience and product teams*: decide which services to improve
+  first.
+- *Operations*: see how much delays affect satisfaction compared with service
+  quality.
+- *Marketing and loyalty teams*: find the segments at risk, such as
+  personal-travel or Economy passengers and disloyal customers.
+
+**How the pipeline answers it.** Each run, every 2 minutes, the pipeline
+recomputes correlations, associations and feature importance, plus a baseline
+classifier used only to check how predictive the features are. The results
+appear on the Prefect Cloud dashboard. In the current runs, **online
+boarding**, **in-flight Wi-Fi**, **travel class** and **business travel** rank
+as the strongest drivers, and a random-forest baseline reaches about 96%
+accuracy (ROC-AUC 0.99) on the held-out test set. That means the survey
+features are enough to tell where satisfaction is won or lost.
+
+**Success criteria.** The pipeline runs automatically and reliably, which
+shows on the dashboard as a stream of completed runs. Each run produces a
+ranked list of satisfaction drivers that a non-technical stakeholder can act
+on. A simple baseline model clearly beats the 56.6% majority-class rate.
+
 ## Project structure
 
 ```
