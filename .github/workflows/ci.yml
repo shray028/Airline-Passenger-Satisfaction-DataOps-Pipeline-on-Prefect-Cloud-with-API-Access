@@ -20,26 +20,33 @@ jobs:
       - name: Unit tests
         run: pytest -q tests
 
-  trigger-prefect-run:
+  check-prefect-secrets:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    env:
-      HAS_PREFECT_KEY: ${{ secrets.PREFECT_API_KEY != '' }}
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
     steps:
-      - name: Skip when Prefect Cloud secrets are not configured
-        if: env.HAS_PREFECT_KEY != 'true'
-        run: echo "PREFECT_API_KEY / PREFECT_API_URL repository secrets not set - skipping the Prefect Cloud trigger."
+      - id: check
+        env:
+          HAS_SECRETS: ${{ secrets.PREFECT_API_KEY != '' && secrets.PREFECT_API_URL != '' }}
+        run: |
+          echo "enabled=$HAS_SECRETS" >> "$GITHUB_OUTPUT"
+          if [ "$HAS_SECRETS" != "true" ]; then
+            echo "::warning title=Prefect trigger skipped::PREFECT_API_KEY and/or PREFECT_API_URL repository secrets are not set - no Prefect Cloud run was triggered."
+          fi
+
+  trigger-prefect-run:
+    needs: check-prefect-secrets
+    if: needs.check-prefect-secrets.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    steps:
       - uses: actions/checkout@v4
-        if: env.HAS_PREFECT_KEY == 'true'
       - uses: actions/setup-python@v5
-        if: env.HAS_PREFECT_KEY == 'true'
         with:
           python-version: "3.12"
       - run: pip install "prefect>=3.4,<4"
-        if: env.HAS_PREFECT_KEY == 'true'
       - name: Trigger the deployment on Prefect Cloud
-        if: env.HAS_PREFECT_KEY == 'true'
         env:
           PREFECT_API_KEY: ${{ secrets.PREFECT_API_KEY }}
           PREFECT_API_URL: ${{ secrets.PREFECT_API_URL }}
